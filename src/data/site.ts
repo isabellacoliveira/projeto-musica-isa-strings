@@ -1,11 +1,11 @@
 import profileImage from '../assets/cello.png'
+import { content } from '../content'
 
 export const site = {
-  name: 'isa.strings',
-  title: 'Estudante de cello & violão. Amante de instrumentos de cordas.',
-  description:
-    'Em formação no Conservatório de Cubatão, estudante de cello e membro do Grupo Stacatto, da Camerata Jovem Santista e da Orquestra Lana de Castro.',
-  instagramUrl: 'https://www.instagram.com/isa.strings/',
-  youtubeUrl: 'https://www.youtube.com/@AquelaDasCordas-Isa',
+  name: content.site.name,
+  title: content.hero.title,
+  description: content.hero.description,
+  instagramUrl: content.site.instagramUrl,
+  youtubeUrl: content.site.youtubeUrl,
   profileImage,
 }

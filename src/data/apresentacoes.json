@@ -3,6 +3,46 @@
     {
       "ano": 2026,
       "mes": "Outubro",
+      "titulo": "Orquestra de Cordas - Lana de Castro",
+      "grupo": "Orquestra de Cordas - Lana de Castro",
+      "local": "Teatro Zanzalá",
+      "cidade": "Cubatão",
+      "instrumento": "Violoncelo",
+      "imagem": "zanzala.png"
+    },
+    {
+      "ano": 2026,
+      "mes": "Outubro",
+      "titulo": "Orquestra na Rua",
+      "grupo": "Orquestra na Rua",
+      "local": "Praça Mauá",
+      "cidade": "Santos",
+      "instrumento": "Violoncelo",
+      "imagem": "rua.png"
+    },
+    {
+      "ano": 2026,
+      "mes": "Outubro",
+      "titulo": "OSBS - Orquestra Sacra da Baixada Santista",
+      "grupo": "OSBS",
+      "local": "Buffet Comemorart",
+      "cidade": "Praia Grande",
+      "instrumento": "Violoncelo",
+      "imagem": "osbs.png"
+    },
+    {
+      "ano": 2026,
+      "mes": "Outubro",
+      "titulo": "Quarteto de Cordas + D'amore",
+      "grupo": "",
+      "local": "Estúdio Aquaplay",
+      "cidade": "Santos",
+      "instrumento": "Violoncelo",
+      "imagem": "damore.png"
+    },
+    {
+      "ano": 2026,
+      "mes": "Outubro",
       "titulo": "Apresentação para Crianças: Camerata Jovem Santista",
       "grupo": "Camerata Jovem Santista",
       "local": "Teatro Municipal Raul Cortez",

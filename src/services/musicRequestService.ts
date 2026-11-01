@@ -1,4 +1,5 @@
 import emailjs from '@emailjs/browser'
+import { content } from '../content'
 import type { MusicRequest } from '../types/music'
 
 export interface MusicRequestService {
@@ -24,11 +25,11 @@ export class EmailJsMusicRequestService implements MusicRequestService {
       this.config.templateId,
       {
         requester_name: request.name,
-        requester_instagram: request.instagram || 'Não informado',
+        requester_instagram: request.instagram || content.request.email.noInstagram,
         requested_artist: request.artist,
         requested_song: request.song,
         requested_instrument: request.instrument,
-        request_message: request.message || 'Sem observações.',
+        request_message: request.message || content.request.email.noMessage,
       },
       { publicKey: this.config.publicKey },
     )
