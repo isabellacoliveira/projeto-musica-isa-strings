@@ -5,7 +5,7 @@ import {
   Play,
   Search,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { content, format } from "../content";
 import { youtubeService } from "../services/youtubeService";
 import type { Video } from "../types/music";
@@ -13,10 +13,16 @@ import { SectionHeading } from "./SectionHeading";
 
 export function VideosSection() {
   const [query, setQuery] = useState("");
-  const [videos, setVideos] = useState<Video[]>([]);
-  const [isLoading, setIsLoading] = useState(false);
-  const [hasSearched, setHasSearched] = useState(true);
+  const [allVideos, setAllVideos] = useState<Video[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [hasError, setHasError] = useState(false);
   const [currentPage, setCurrentPage] = useState(0);
+  const videos = useMemo(() => {
+    const normalizedQuery = query.trim().toLocaleLowerCase("pt-BR");
+    return allVideos.filter((video) =>
+      video.title.toLocaleLowerCase("pt-BR").includes(normalizedQuery),
+    );
+  }, [allVideos, query]);
   const videosPerPage = 5;
   const pageCount = Math.ceil(videos.length / videosPerPage);
   const visibleVideos = videos.slice(
@@ -25,26 +31,31 @@ export function VideosSection() {
   );
 
   useEffect(() => {
-    void loadVideos("");
+    const controller = new AbortController();
+    youtubeService.load(controller.signal)
+      .then((loadedVideos) => {
+        if (!controller.signal.aborted) setAllVideos(loadedVideos);
+      })
+      .catch((error: unknown) => {
+        if (controller.signal.aborted) return;
+        console.error("Não foi possível atualizar os vídeos:", error);
+        setAllVideos(youtubeService.savedVideos());
+        setHasError(true);
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setIsLoading(false);
+      });
+    return () => controller.abort();
   }, []);
 
-  async function loadVideos(searchQuery: string) {
-    setIsLoading(true);
-    setVideos(await youtubeService.search(searchQuery));
-    setCurrentPage(0);
-    setIsLoading(false);
-  }
-
-  async function handleSearch(event: React.FormEvent<HTMLFormElement>) {
+  function handleSearch(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setHasSearched(true);
-    await loadVideos(query);
+    setCurrentPage(0);
   }
 
   function handleQueryChange(value: string) {
     setQuery(value);
-    setHasSearched(true);
-    void loadVideos(value);
+    setCurrentPage(0);
   }
 
   function changePage(direction: "previous" | "next") {
@@ -104,7 +115,10 @@ export function VideosSection() {
           {content.videos.loading}
         </p>
       )}
-      {hasSearched && !isLoading && videos.length === 0 && (
+      {hasError && (
+        <p className="feedback" role="status">{content.videos.updateError}</p>
+      )}
+      {!isLoading && videos.length === 0 && (
         <p className="video-empty">
           {content.videos.empty}
         </p>

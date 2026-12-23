@@ -5,7 +5,7 @@ import urllib.parse
 import urllib.request
 import urllib.error
 
-API_KEY = "AIzaSyAygZBetpAow8AeeAc6k-cBJj9AP1dzy9E"
+API_KEY = os.environ.get("YOUTUBE_API_KEY")
 PLAYLIST_ID = "UU8DrjhEmrB2gNfX75FEnmBw"
 
 if not API_KEY:

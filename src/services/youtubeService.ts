@@ -1,26 +1,47 @@
 import catalog from '../data/youtube-catalog.json'
 import type { Video } from '../types/music'
 
-export interface YoutubeService {
-  search(query: string): Promise<Video[]>
+type CatalogVideo = {
+  videoId: string
+  title: string
+  publishedAt: string
+  url: string
+  thumbnail: string
 }
 
-export class MockYoutubeService implements YoutubeService {
-  async search(query: string): Promise<Video[]> {
-    const normalizedQuery = query.trim().toLocaleLowerCase('pt-BR')
+const instruments = new Map(catalog.map((video) => [video.videoId, video.instrumento]))
 
-    return [...catalog]
-      .sort((firstVideo, secondVideo) => new Date(firstVideo.publishedAt).getTime() - new Date(secondVideo.publishedAt).getTime())
-      .filter((video) => !normalizedQuery || video.title.toLocaleLowerCase('pt-BR').includes(normalizedQuery))
-      .map((video) => ({
-        id: video.videoId,
-        title: video.title,
-        publishedAt: video.publishedAt,
-        instrumento: video.instrumento,
-        url: video.url,
-        thumbnail: video.thumbnail,
-      }))
-  }
+function isCatalogVideo(value: unknown): value is CatalogVideo {
+  if (typeof value !== 'object' || value === null) return false
+  const video = value as Record<string, unknown>
+  return typeof video.videoId === 'string' && video.videoId.length > 0 &&
+    typeof video.title === 'string' && video.title.length > 0 &&
+    typeof video.publishedAt === 'string' && Number.isFinite(Date.parse(video.publishedAt)) &&
+    typeof video.url === 'string' && typeof video.thumbnail === 'string'
 }
 
-export const youtubeService = new MockYoutubeService()
+function toVideos(videos: CatalogVideo[]): Video[] {
+  return videos.map((video) => ({
+    id: video.videoId,
+    title: video.title,
+    publishedAt: video.publishedAt,
+    instrumento: instruments.get(video.videoId) ?? '',
+    url: video.url,
+    thumbnail: video.thumbnail,
+  })).sort((first, second) => Date.parse(second.publishedAt) - Date.parse(first.publishedAt))
+}
+
+export const youtubeService = {
+  async load(signal?: AbortSignal): Promise<Video[]> {
+    const response = await fetch('/api/youtube', { signal })
+    if (!response.ok) throw new Error(`Falha ao carregar vídeos: HTTP ${response.status}`)
+    const data: unknown = await response.json()
+    if (!Array.isArray(data) || !data.every(isCatalogVideo)) {
+      throw new Error('Resposta inválida ao carregar vídeos.')
+    }
+    return toVideos(data)
+  },
+  savedVideos(): Video[] {
+    return toVideos(catalog)
+  },
+}

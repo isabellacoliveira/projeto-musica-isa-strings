@@ -113,6 +113,7 @@ export const content = {
     previousPage: 'Cinco vídeos anteriores',
     nextPage: 'Próximos cinco vídeos',
     loading: 'Buscando no canal...',
+    updateError: 'Não foi possível atualizar os vídeos agora. Exibindo os registros salvos, que podem estar desatualizados.',
     empty: 'Nenhum registro encontrado para esta busca.',
     thumbnailAlt: 'Capa do vídeo {title}',
     instrumentFallback: 'Instrumento a adicionar',
