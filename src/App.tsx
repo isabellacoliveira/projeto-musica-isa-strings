@@ -3,7 +3,6 @@ import { useState } from 'react'
 import { content } from './content'
 import { site } from './data/site'
 import './App.css'
-import { InstrumentsSection } from './components/InstrumentsSection'
 import { MusicRequestForm } from './components/MusicRequestForm'
 import { PresentationsSection } from './components/PresentationsSection'
 import { TimelineSection } from './components/TimelineSection'
@@ -46,7 +45,6 @@ function App() {
         <a className="scroll-prompt" href="#trajetoria">{content.hero.scrollPrompt} <ArrowDownRight size={18} /></a>
       </section>
       <TimelineSection />
-      <InstrumentsSection />
       <PresentationsSection />
       <VideosSection />
       <MusicRequestForm />

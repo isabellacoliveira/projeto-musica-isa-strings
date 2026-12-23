@@ -24,7 +24,7 @@ export const content = {
     closeMenu: 'Fechar menu',
     links: [
       { href: '#trajetoria', label: 'Trajetória' },
-      { href: '#instrumentos', label: 'Instrumentos' },
+      { href: '#apresentacoes', label: 'Apresentações' },
       { href: '#videos', label: 'Vídeos' },
       { href: '#pedidos', label: 'Peça uma música' },
     ],
@@ -47,10 +47,7 @@ export const content = {
     eyebrow: '01 / minha história',
     title: 'Minha trajetória',
     description:
-      'Uma linha do tempo em construção: os detalhes, memórias e registros vão sendo adicionados conforme a história continua.',
-    entryTitle: 'Início com {instrument}',
-    entryDescription:
-      'Marco inicial registrado. Os detalhes desta fase serão adicionados em breve.',
+      'Cada instrumento marca um novo encontro com a música. Conheça os caminhos que fazem parte dessa história.',
   },
 
   instruments: {
@@ -90,7 +87,7 @@ export const content = {
   ],
 
   presentations: {
-    eyebrow: '03 / apresentações',
+    eyebrow: '02 / apresentações',
     title: 'Palcos, encontros e apresentações.',
     description: 'Registros de apresentações que fazem parte da trajetória.',
     filterLabel: 'Filtrar apresentações por ano',
@@ -104,7 +101,7 @@ export const content = {
   },
 
   videos: {
-    eyebrow: '04 / meus vídeos',
+    eyebrow: '03 / meus vídeos',
     title: 'Registros para ouvir e rever.',
     description: 'Covers, estudos e momentos guardados no canal Aquela Das Cordas.',
     searchLabel: 'Buscar no canal',
@@ -122,7 +119,7 @@ export const content = {
   },
 
   request: {
-    eyebrow: '05 / peça uma música',
+    eyebrow: '04 / peça uma música',
     title: 'Qual som você quer ouvir?',
     description: 'Mande uma ideia. O pedido chega para a Isa e pode inspirar um próximo registro.',
     fields: {

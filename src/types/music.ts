@@ -11,8 +11,8 @@ export interface Instrument {
 export interface TimelineEntry {
   year: string
   instrument: string
-  title: string
   description: string
+  status: InstrumentStatus
 }
 
 export interface MusicGroup {

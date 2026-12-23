@@ -2,6 +2,96 @@
   "apresentacoes": [
     {
       "ano": 2026,
+      "mes": "Dezembro",
+      "titulo": "Festival da Lua",
+      "grupo": "Orquestra Vale Concerto",
+      "local": "Praça Central da cidade de Sete Barras",
+      "cidade": "Sete Barras",
+      "instrumento": "Violoncelo",
+      "imagem": "festival-da-lua.png"
+    },
+    {
+      "ano": 2026,
+      "mes": "Dezembro",
+      "titulo": "Formatura Colégio Videira",
+      "grupo": "Duo Cello & Violino",
+      "local": "Espaço Maysa Premium",
+      "cidade": "São Vicente",
+      "instrumento": "Violoncelo",
+      "imagem": "formatura.png"
+    },
+    {
+      "ano": 2026,
+      "mes": "Dezembro",
+      "titulo": "Apresentação no Iate Clube",
+      "grupo": "Projeto Semeando Música",
+      "local": "Iate Clube Guarujá",
+      "cidade": "Guarujá",
+      "instrumento": "Violoncelo",
+      "imagem": "iate-clube.png"
+    },
+    {
+      "ano": 2026,
+      "mes": "Dezembro",
+      "titulo": "Orquestra Vale Concerto em Registro",
+      "grupo": "Orquestra Vale Concerto",
+      "local": "Paróquia Nossa Senhora Aparecida",
+      "cidade": "Registro",
+      "instrumento": "Violoncelo",
+      "imagem": "vale-concerto.png"
+    },
+    {
+      "ano": 2026,
+      "mes": "Novembro",
+      "titulo": "Concerto de Gala na Igreja da Pompéia",
+      "grupo": "Camerata Jovem Santista",
+      "local": "Igreja Pompéia",
+      "cidade": "Santos",
+      "instrumento": "Violoncelo",
+      "imagem": "pompeia.png"
+    },
+    {
+      "ano": 2026,
+      "mes": "Novembro",
+      "titulo": "Festival Manzione de Violões",
+      "grupo": "Grupo Cordas Soltas",
+      "local": "Palácio das Artes",
+      "cidade": "Praia Grande",
+      "instrumento": "Violão",
+      "imagem": "manzione.png"
+    },
+    {
+      "ano": 2026,
+      "mes": "Novembro",
+      "titulo": "Conviver Ocian",
+      "grupo": "Orquestra de Cordas - Lana de Castro",
+      "local": "Conviver Ocian",
+      "cidade": "Praia Grande",
+      "instrumento": "Violoncelo",
+      "imagem": "conviver.png"
+    },
+    {
+      "ano": 2026,
+      "mes": "Novembro",
+      "titulo": "Acordes do Brasil",
+      "grupo": "Café com Leite",
+      "local": "Palácio das Artes",
+      "cidade": "Praia Grande",
+      "instrumento": "Violão",
+      "imagem": "acordes-do-brasil.png"
+    },
+    {
+      "ano": 2026,
+      "mes": "Novembro",
+      "titulo": "Camerata Jovem Santista na Escola",
+      "grupo": "Camerata Jovem Santista",
+      "local": "Colégio Padre Lúcio Floro",
+      "cidade": "Santos",
+      "instrumento": "Violoncelo",
+      "imagem": "escola.png"
+    },
+    {
+      "ano": 2026,
       "mes": "Outubro",
       "titulo": "Orquestra de Cordas - Lana de Castro",
       "grupo": "Orquestra de Cordas - Lana de Castro",
